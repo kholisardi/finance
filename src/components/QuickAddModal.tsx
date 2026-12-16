@@ -218,7 +218,7 @@ export function QuickAddModal({ isOpen, onClose, onSuccess }: QuickAddModalProps
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3.5">
+        <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
           {/* Nominal */}
           <div>
             <label className="block text-xs text-zinc-500 dark:text-zinc-400 mb-1">
