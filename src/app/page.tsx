@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase';
 import { formatRupiah, formatTanggalSingkat } from '@/lib/format';
 import { AppShell } from '@/components/AppShell';
 import Swal from 'sweetalert2';
-import { ArrowDownLeft, ArrowUpRight, Trash2, Wallet } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 
 interface WalletItem {
   id: string;
@@ -50,7 +50,6 @@ export default function DashboardPage() {
           .limit(12),
       ]);
 
-    // Hitung saldo masing-masing dompet & total bulan ini
     let mInc = 0;
     let mExp = 0;
     const balanceMap: Record<string, number> = {};
@@ -87,12 +86,12 @@ export default function DashboardPage() {
       text: `"${name}" akan dihapus permanen.`,
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#F43F5E',
-      cancelButtonColor: '#3F3F46',
+      confirmButtonColor: '#ef4444',
+      cancelButtonColor: '#2a2a2a',
       confirmButtonText: 'Hapus',
       cancelButtonText: 'Batal',
-      background: '#18181B',
-      color: '#FAFAFA',
+      background: '#1a1a1a',
+      color: '#ffffff',
     });
 
     if (confirm.isConfirmed) {
@@ -107,72 +106,61 @@ export default function DashboardPage() {
   return (
     <AppShell onTransactionAdded={loadDashboard}>
       <div className="space-y-6">
-        {/* Total Saldo & Ringkasan Bulan Ini */}
-        <section className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-5">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+        {/* Hero Total Saldo */}
+        <section className="bg-white dark:bg-[#1a1a1a] border border-zinc-200 dark:border-[#2a2a2a] rounded-xl p-5 md:p-6">
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <span className="text-xs font-medium text-zinc-500 dark:text-[#888888]">
               Total Saldo Gabungan
             </span>
             <span
-              className={`text-xs font-semibold tabular-nums px-2 py-0.5 rounded-full ${
+              className={`text-xs font-semibold font-mono tabular-nums px-2.5 py-0.5 rounded-full ${
                 netMonth >= 0
-                  ? 'bg-emerald-500/10 text-emerald-500'
-                  : 'bg-rose-500/10 text-rose-500'
+                  ? 'bg-[#22c55e]/15 text-[#22c55e]'
+                  : 'bg-[#ef4444]/15 text-[#ef4444]'
               }`}
             >
               Bulan ini: {netMonth >= 0 ? '+' : ''}
               {formatRupiah(netMonth)}
             </span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight tabular-nums mb-5">
+
+          <h1 className="text-3xl md:text-5xl font-bold tracking-tight font-mono tabular-nums text-[#0a0a0a] dark:text-[#faff69] mb-6">
             {formatRupiah(totalBalance)}
           </h1>
 
-          <div className="grid grid-cols-2 gap-3 pt-4 border-t border-zinc-100 dark:border-white/[0.06]">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
-                <ArrowDownLeft className="w-4 h-4" />
-              </div>
-              <div>
-                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Masuk Bulan Ini</p>
-                <p className="text-sm font-bold tabular-nums text-emerald-500">
-                  {formatRupiah(monthIncome)}
-                </p>
-              </div>
+          <div className="grid grid-cols-2 gap-4 pt-4 border-t border-zinc-200 dark:border-[#2a2a2a]">
+            <div>
+              <p className="text-xs text-zinc-500 dark:text-[#888888] mb-0.5">
+                Masuk Bulan Ini
+              </p>
+              <p className="text-base md:text-lg font-bold font-mono tabular-nums text-[#22c55e]">
+                {formatRupiah(monthIncome)}
+              </p>
             </div>
 
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
-                <ArrowUpRight className="w-4 h-4" />
-              </div>
-              <div>
-                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Keluar Bulan Ini</p>
-                <p className="text-sm font-bold tabular-nums text-rose-500">
-                  {formatRupiah(monthExpense)}
-                </p>
-              </div>
+            <div>
+              <p className="text-xs text-zinc-500 dark:text-[#888888] mb-0.5">
+                Keluar Bulan Ini
+              </p>
+              <p className="text-base md:text-lg font-bold font-mono tabular-nums text-[#ef4444]">
+                {formatRupiah(monthExpense)}
+              </p>
             </div>
           </div>
         </section>
 
-        {/* Daftar Dompet / Sumber Dana */}
+        {/* Sumber Dana */}
         <section>
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2.5">
+          <h2 className="text-xs font-semibold uppercase tracking-[1.5px] text-zinc-500 dark:text-[#888888] mb-2.5">
             Sumber Dana
           </h2>
-          <div className="grid grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 bg-white dark:bg-[#1a1a1a] border border-zinc-200 dark:border-[#2a2a2a] rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 dark:divide-[#2a2a2a]">
             {wallets.map((w) => (
-              <div
-                key={w.id}
-                className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-white/[0.08] rounded-xl p-3"
-              >
-                <div className="flex items-center gap-1.5 mb-1.5">
-                  <Wallet className="w-3.5 h-3.5 text-zinc-400" />
-                  <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 truncate">
-                    {w.name}
-                  </span>
-                </div>
-                <p className="text-xs md:text-sm font-bold tabular-nums truncate">
+              <div key={w.id} className="px-4 py-3.5">
+                <p className="text-xs text-zinc-500 dark:text-[#888888] truncate mb-1">
+                  {w.name}
+                </p>
+                <p className="text-sm font-bold font-mono tabular-nums truncate">
                   {formatRupiah(w.current_balance || 0)}
                 </p>
               </div>
@@ -180,50 +168,53 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        {/* Transaksi Terakhir */}
+        {/* Transaksi Terbaru */}
         <section>
-          <div className="flex items-center justify-between mb-2.5">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              Transaksi Terbaru
-            </h2>
-          </div>
+          <h2 className="text-xs font-semibold uppercase tracking-[1.5px] text-zinc-500 dark:text-[#888888] mb-2.5">
+            Transaksi Terbaru
+          </h2>
 
-          <div className="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-white/[0.08] rounded-2xl divide-y divide-zinc-100 dark:divide-white/[0.06]">
+          <div className="bg-white dark:bg-[#1a1a1a] border border-zinc-200 dark:border-[#2a2a2a] rounded-xl divide-y divide-zinc-200 dark:divide-[#2a2a2a]">
             {loading ? (
-              <p className="p-5 text-xs text-zinc-500 text-center">Memuat data...</p>
+              <p className="p-5 text-xs text-zinc-500 dark:text-[#888888] text-center">
+                Memuat data...
+              </p>
             ) : recentTx.length === 0 ? (
-              <p className="p-6 text-xs text-zinc-500 text-center">
+              <p className="p-6 text-xs text-zinc-500 dark:text-[#888888] text-center">
                 Belum ada catatan transaksi. Tekan tombol + untuk mulai mencatat.
               </p>
             ) : (
               recentTx.map((tx) => (
                 <div
                   key={tx.id}
-                  className="flex items-center justify-between gap-3 px-4 py-3"
+                  className="flex items-center justify-between gap-3 px-4 py-3.5"
                 >
                   <div className="min-w-0">
                     <p className="text-sm font-medium truncate">{tx.item_name}</p>
-                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+                    <p className="text-xs text-zinc-500 dark:text-[#888888] truncate">
                       {tx.categories?.name} • {tx.wallets?.name} •{' '}
-                      <span className="tabular-nums">{formatTanggalSingkat(tx.transaction_date)}</span>
+                      <span className="font-mono tabular-nums">
+                        {formatTanggalSingkat(tx.transaction_date)}
+                      </span>
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2.5 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0">
                     <span
-                      className={`text-sm font-semibold tabular-nums ${
-                        tx.type === 'income' ? 'text-emerald-500' : 'text-rose-500'
+                      className={`text-sm font-semibold font-mono tabular-nums ${
+                        tx.type === 'income' ? 'text-[#22c55e]' : 'text-[#ef4444]'
                       }`}
                     >
                       {tx.type === 'income' ? '+' : '-'}
                       {formatRupiah(tx.amount)}
                     </span>
                     <button
+                      type="button"
                       onClick={() => handleDelete(tx.id, tx.item_name)}
-                      aria-label="Hapus"
-                      className="p-1.5 text-zinc-400 hover:text-rose-500 transition"
+                      aria-label={`Hapus ${tx.item_name}`}
+                      className="p-2 rounded-lg text-zinc-400 hover:text-[#ef4444] hover:bg-zinc-100 dark:hover:bg-[#242424] transition"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 </div>

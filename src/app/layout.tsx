@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 
-const jakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-mono',
 });
 
 export const metadata: Metadata = {
@@ -22,10 +29,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   viewportFit: 'cover',
-  themeColor: '#09090B',
+  themeColor: '#0a0a0a',
 };
 
 export default function RootLayout({
@@ -34,10 +39,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" suppressHydrationWarning>
-      <body
-        className={`${jakarta.className} bg-[#FAFAFA] text-[#18181B] dark:bg-[#09090B] dark:text-[#FAFAFA] antialiased selection:bg-emerald-500/20 selection:text-emerald-400`}
-      >
+    <html
+      lang="id"
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="font-sans bg-[#FAFAFA] text-[#0a0a0a] dark:bg-[#0a0a0a] dark:text-white antialiased selection:bg-[#faff69] selection:text-[#0a0a0a]">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

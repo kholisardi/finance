@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { ensureInitialData } from '@/lib/seed';
 import Swal from 'sweetalert2';
-import { Lock, Mail, ArrowRight } from 'lucide-react';
+import { Lock, Mail } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -28,9 +28,9 @@ export default function LoginPage() {
         icon: 'error',
         title: 'Akses Ditolak',
         text: error.message,
-        background: '#18181B',
-        color: '#FAFAFA',
-        confirmButtonColor: '#10B981',
+        background: '#1a1a1a',
+        color: '#ffffff',
+        confirmButtonColor: '#faff69',
       });
       return;
     }
@@ -45,45 +45,59 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-sm bg-white dark:bg-[#121215] border border-zinc-200 dark:border-white/10 rounded-2xl p-6">
+      <div className="w-full max-w-sm bg-white dark:bg-[#1a1a1a] border border-zinc-200 dark:border-[#2a2a2a] rounded-xl p-6">
         <div className="mb-6">
-          <p className="text-xs font-medium tracking-wider uppercase text-emerald-500 mb-1">
+          <p className="text-xs font-semibold tracking-[1.5px] uppercase text-zinc-500 dark:text-[#faff69] mb-1">
             Personal Cashflow
           </p>
-          <h1 className="text-xl font-bold tracking-tight">Masuk ke Finance</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Masuk ke Finance</h1>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1.5">
+            <label
+              htmlFor="login-email"
+              className="block text-xs font-medium text-zinc-600 dark:text-[#888888] mb-1.5"
+            >
               Email
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail
+                className="w-4 h-4 text-zinc-400 dark:text-[#888888] absolute left-3.5 top-1/2 -translate-y-1/2"
+                aria-hidden="true"
+              />
               <input
+                id="login-email"
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nama@email.com"
-                className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-[#18181B] border border-zinc-200 dark:border-white/10 rounded-xl focus:outline-none focus:border-emerald-500"
+                className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-[#121212] border border-zinc-200 dark:border-[#2a2a2a] rounded-lg focus:outline-none focus:border-[#faff69]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1.5">
+            <label
+              htmlFor="login-password"
+              className="block text-xs font-medium text-zinc-600 dark:text-[#888888] mb-1.5"
+            >
               Password
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock
+                className="w-4 h-4 text-zinc-400 dark:text-[#888888] absolute left-3.5 top-1/2 -translate-y-1/2"
+                aria-hidden="true"
+              />
               <input
+                id="login-password"
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-[#18181B] border border-zinc-200 dark:border-white/10 rounded-xl focus:outline-none focus:border-emerald-500"
+                className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-[#121212] border border-zinc-200 dark:border-[#2a2a2a] rounded-lg focus:outline-none focus:border-[#faff69]"
               />
             </div>
           </div>
@@ -91,10 +105,9 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 bg-zinc-900 dark:bg-emerald-500 text-white dark:text-zinc-950 font-semibold text-sm rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition disabled:opacity-50"
+            className="w-full py-2.5 px-4 bg-[#0a0a0a] dark:bg-[#faff69] text-white dark:text-[#0a0a0a] font-semibold text-sm rounded-lg hover:opacity-90 dark:hover:bg-[#e6eb52] transition disabled:opacity-50"
           >
             {loading ? 'Memverifikasi...' : 'Masuk'}
-            {!loading && <ArrowRight className="w-4 h-4" />}
           </button>
         </form>
       </div>

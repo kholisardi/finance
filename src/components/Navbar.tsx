@@ -39,12 +39,12 @@ export function Navbar({ onOpenQuickAdd }: NavbarProps) {
   return (
     <>
       {/* DESKTOP: Floating Top Navbar */}
-      <header className="hidden md:flex fixed top-4 left-1/2 -translate-x-1/2 z-40 items-center gap-1.5 px-3 py-2 rounded-full bg-white/80 dark:bg-[#121215]/85 backdrop-blur-md border border-zinc-200 dark:border-white/10 shadow-sm">
-        <span className="text-xs font-bold tracking-tight px-3 text-emerald-600 dark:text-emerald-400">
+      <header className="hidden md:flex fixed top-4 left-1/2 -translate-x-1/2 z-40 items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/95 dark:bg-[#121212]/95 border border-zinc-200 dark:border-[#2a2a2a]">
+        <span className="text-xs font-bold tracking-tight px-3 text-[#0a0a0a] dark:text-[#faff69]">
           FINANCE
         </span>
 
-        <nav className="flex items-center gap-1">
+        <nav className="flex items-center gap-1" aria-label="Navigasi utama">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href;
@@ -52,56 +52,72 @@ export function Navbar({ onOpenQuickAdd }: NavbarProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-[#faff69] ${
                   active
-                    ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                    ? 'bg-[#0a0a0a] text-white dark:bg-[#242424] dark:text-white'
+                    : 'text-zinc-600 dark:text-[#888888] hover:text-[#0a0a0a] dark:hover:text-white'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                 {item.label}
               </Link>
             );
           })}
         </nav>
 
-        <div className="h-4 w-[1px] bg-zinc-200 dark:bg-white/10 mx-1" />
+        <div className="h-4 w-[1px] bg-zinc-200 dark:bg-[#2a2a2a] mx-1" />
 
         <button
+          type="button"
           onClick={onOpenQuickAdd}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500 text-zinc-950 hover:bg-emerald-400 transition cursor-pointer"
+          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#faff69] text-[#0a0a0a] hover:bg-[#e6eb52] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#faff69]"
         >
-          <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+          <Plus className="w-3.5 h-3.5 stroke-[2.5]" aria-hidden="true" />
           Catat
         </button>
 
         {mounted && (
           <button
+            type="button"
             onClick={toggleTheme}
-            aria-label="Toggle Theme"
-            className="p-2 rounded-full text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/10 transition cursor-pointer"
+            aria-label="Ganti tema"
+            className="p-2 rounded-lg text-zinc-600 dark:text-[#888888] hover:bg-zinc-100 dark:hover:bg-[#1a1a1a] hover:text-[#0a0a0a] dark:hover:text-white transition"
           >
-            {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            {theme === 'dark' ? (
+              <Sun className="w-3.5 h-3.5" aria-hidden="true" />
+            ) : (
+              <Moon className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
           </button>
         )}
       </header>
 
-      {/* MOBILE: Top Minimal Header (untuk Theme Switch & Judul) */}
-      <header className="md:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[#FAFAFA]/85 dark:bg-[#09090B]/85 backdrop-blur-md border-b border-zinc-200/70 dark:border-white/[0.06]">
-        <span className="text-sm font-bold tracking-tight">Finance</span>
+      {/* MOBILE: Top Minimal Header */}
+      <header className="md:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[#FAFAFA]/95 dark:bg-[#0a0a0a]/95 border-b border-zinc-200 dark:border-[#2a2a2a]">
+        <span className="text-sm font-bold tracking-tight dark:text-[#faff69]">
+          Finance
+        </span>
         {mounted && (
           <button
+            type="button"
             onClick={toggleTheme}
-            aria-label="Toggle Theme"
-            className="p-2 rounded-xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-300"
+            aria-label="Ganti tema"
+            className="p-2 rounded-lg bg-white dark:bg-[#1a1a1a] border border-zinc-200 dark:border-[#2a2a2a] text-zinc-700 dark:text-white min-w-[40px] min-h-[40px] flex items-center justify-center"
           >
-            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            {theme === 'dark' ? (
+              <Sun className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <Moon className="w-4 h-4" aria-hidden="true" />
+            )}
           </button>
         )}
       </header>
 
       {/* MOBILE: Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#121215]/95 backdrop-blur-md border-t border-zinc-200 dark:border-white/10 pb-[env(safe-area-inset-bottom)]">
+      <nav
+        aria-label="Navigasi bawah"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#121212]/95 border-t border-zinc-200 dark:border-[#2a2a2a] pb-[env(safe-area-inset-bottom)]"
+      >
         <div className="grid grid-cols-5 items-center h-16 px-2">
           {navItems.slice(0, 2).map((item) => {
             const Icon = item.icon;
@@ -110,24 +126,26 @@ export function Navbar({ onOpenQuickAdd }: NavbarProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex flex-col items-center justify-center gap-1 text-[11px] font-medium ${
-                  active ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-500 dark:text-zinc-400'
+                className={`flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-medium ${
+                  active
+                    ? 'text-[#0a0a0a] dark:text-[#faff69]'
+                    : 'text-zinc-500 dark:text-[#888888]'
                 }`}
               >
-                <Icon className="w-5 h-5" />
+                <Icon className="w-5 h-5" aria-hidden="true" />
                 <span>{item.label}</span>
               </Link>
             );
           })}
 
-          {/* Tombol Tengah + Catat */}
           <div className="flex justify-center">
             <button
+              type="button"
               onClick={onOpenQuickAdd}
               aria-label="Catat Transaksi"
-              className="w-12 h-12 -mt-4 rounded-2xl bg-emerald-500 text-zinc-950 flex items-center justify-center shadow-lg shadow-emerald-500/20 active:scale-95 transition"
+              className="w-12 h-12 -mt-4 rounded-xl bg-[#faff69] text-[#0a0a0a] flex items-center justify-center active:bg-[#e6eb52] transition"
             >
-              <Plus className="w-6 h-6 stroke-[2.5]" />
+              <Plus className="w-6 h-6 stroke-[2.5]" aria-hidden="true" />
             </button>
           </div>
 
@@ -138,11 +156,13 @@ export function Navbar({ onOpenQuickAdd }: NavbarProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex flex-col items-center justify-center gap-1 text-[11px] font-medium ${
-                  active ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-500 dark:text-zinc-400'
+                className={`flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-medium ${
+                  active
+                    ? 'text-[#0a0a0a] dark:text-[#faff69]'
+                    : 'text-zinc-500 dark:text-[#888888]'
                 }`}
               >
-                <Icon className="w-5 h-5" />
+                <Icon className="w-5 h-5" aria-hidden="true" />
                 <span>{item.label}</span>
               </Link>
             );
