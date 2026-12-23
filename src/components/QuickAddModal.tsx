@@ -278,26 +278,60 @@ export function QuickAddModal({ isOpen, onClose, onSuccess }: QuickAddModalProps
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label
-                htmlFor="tx-wallet"
-                className="block text-xs font-medium text-zinc-600 dark:text-[#888888] mb-1"
-              >
-                Sumber Dana
-              </label>
-              <select
-                id="tx-wallet"
-                value={walletId}
-                onChange={(e) => setWalletId(e.target.value)}
-                className="w-full px-3 py-2.5 text-xs font-medium bg-zinc-50 dark:bg-[#1a1a1a] border border-zinc-200 dark:border-[#2a2a2a] rounded-lg focus:outline-none focus:border-[#faff69]"
-              >
-                {wallets.map((w) => (
-                  <option key={w.id} value={w.id}>
-                    {w.name}
-                  </option>
-                ))}
-              </select>
-            </div>
+            {/* Dompet & Kategori */}
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+  <div>
+    <label
+      htmlFor="tx-wallet"
+      className="block text-xs font-medium text-zinc-600 dark:text-[#888888] mb-1"
+    >
+      Sumber Dana
+    </label>
+    <select
+      id="tx-wallet"
+      value={walletId}
+      onChange={(e) => setWalletId(e.target.value)}
+      className="w-full px-3 py-2.5 text-xs font-medium bg-zinc-50 dark:bg-[#1a1a1a] border border-zinc-200 dark:border-[#2a2a2a] rounded-lg focus:outline-none focus:border-[#faff69]"
+    >
+      {wallets.map((w) => (
+        <option key={w.id} value={w.id}>
+          {w.name}
+        </option>
+      ))}
+    </select>
+  </div>
+
+  <div>
+    <div className="flex items-center justify-between mb-1">
+      <label
+        htmlFor="tx-category"
+        className="text-xs font-medium text-zinc-600 dark:text-[#888888]"
+      >
+        Kategori
+      </label>
+      <button
+        type="button"
+        onClick={() => setAddingCategory(!addingCategory)}
+        className="text-[11px] font-semibold text-[#0a0a0a] dark:text-[#faff69] hover:underline flex items-center gap-0.5"
+      >
+        <Plus className="w-3 h-3" aria-hidden="true" /> Baru
+      </button>
+    </div>
+    <select
+      id="tx-category"
+      value={categoryId}
+      onChange={(e) => setCategoryId(e.target.value)}
+      className="w-full px-3 py-2.5 text-xs font-medium bg-zinc-50 dark:bg-[#1a1a1a] border border-zinc-200 dark:border-[#2a2a2a] rounded-lg focus:outline-none focus:border-[#faff69]"
+    >
+      {filteredCategories.map((c) => (
+        <option key={c.id} value={c.id}>
+          {c.name}
+        </option>
+      ))}
+    </select>
+  </div>
+</div>
+
 
             <div>
               <div className="flex items-center justify-between mb-1">

@@ -124,9 +124,10 @@ export default function DashboardPage() {
             </span>
           </div>
 
-          <h1 className="text-3xl md:text-5xl font-bold tracking-tight font-mono tabular-nums text-[#0a0a0a] dark:text-[#faff69] mb-6">
-            {formatRupiah(totalBalance)}
-          </h1>
+          <h1 className="text-4xl md:text-5xl font-bold font-sans tracking-[-0.04em] tabular-nums text-[#0a0a0a] dark:text-[#faff69] mb-6">
+  {formatRupiah(totalBalance)}
+</h1>
+
 
           <div className="grid grid-cols-2 gap-4 pt-4 border-t border-zinc-200 dark:border-[#2a2a2a]">
             <div>
@@ -150,23 +151,25 @@ export default function DashboardPage() {
         </section>
 
         {/* Sumber Dana */}
-        <section>
-          <h2 className="text-xs font-semibold uppercase tracking-[1.5px] text-zinc-500 dark:text-[#888888] mb-2.5">
-            Sumber Dana
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 bg-white dark:bg-[#1a1a1a] border border-zinc-200 dark:border-[#2a2a2a] rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 dark:divide-[#2a2a2a]">
-            {wallets.map((w) => (
-              <div key={w.id} className="px-4 py-3.5">
-                <p className="text-xs text-zinc-500 dark:text-[#888888] truncate mb-1">
-                  {w.name}
-                </p>
-                <p className="text-sm font-bold font-mono tabular-nums truncate">
-                  {formatRupiah(w.current_balance || 0)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* Sumber Dana */}
+<section>
+  <h2 className="text-xs font-semibold uppercase tracking-[1.5px] text-zinc-500 dark:text-[#888888] mb-2.5">
+    Sumber Dana
+  </h2>
+  <div className="grid grid-cols-3 bg-white dark:bg-[#1a1a1a] border border-zinc-200 dark:border-[#2a2a2a] rounded-xl divide-x divide-zinc-200 dark:divide-[#2a2a2a]">
+    {wallets.map((w) => (
+      <div key={w.id} className="min-w-0 px-2.5 sm:px-4 py-3 sm:py-3.5">
+        <p className="text-[11px] sm:text-xs text-zinc-500 dark:text-[#888888] truncate mb-1">
+          {w.name}
+        </p>
+        <p className="text-xs sm:text-sm font-bold font-mono tabular-nums truncate">
+          {formatRupiah(w.current_balance || 0)}
+        </p>
+      </div>
+    ))}
+  </div>
+</section>
+
 
         {/* Transaksi Terbaru */}
         <section>

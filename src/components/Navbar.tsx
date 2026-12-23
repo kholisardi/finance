@@ -114,10 +114,12 @@ export function Navbar({ onOpenQuickAdd }: NavbarProps) {
       </header>
 
       {/* MOBILE: Bottom Navigation Bar */}
-      <nav
-        aria-label="Navigasi bawah"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#121212]/95 border-t border-zinc-200 dark:border-[#2a2a2a] pb-[env(safe-area-inset-bottom)]"
-      >
+      {/* MOBILE: Bottom Navigation Bar */}
+<nav
+  aria-label="Navigasi bawah"
+  className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#121212] border-t border-zinc-200 dark:border-[#2a2a2a] pb-[env(safe-area-inset-bottom)]"
+>
+
         <div className="grid grid-cols-5 items-center h-16 px-2">
           {navItems.slice(0, 2).map((item) => {
             const Icon = item.icon;
